@@ -3,7 +3,8 @@
 A *papersize* input plugin for [Tweakpane](https://tweakpane.github.io/docs/). It binds an object `{x: width, y: height}` in millimeters and provides two number fields plus an expandable, to-scale paper pad.
 
 ![](screenshot.png)
-<sup>TODO screenshot + caption</sup>
+
+**Note:** Versions match Tweakpane major versions (*e.g.*, [v4.0.1](https://github.com/doersino/tweakpane-plugin-papersize/releases/tag/v4.0.1) is [compatible with](https://github.com/cocopon/tweakpane/issues/396#issuecomment-1418929095) Tweakpane 4.0.0 and subsequent minor releases) but minor/patch versions may differ (due to bug fixes and improvements both here and there).
 
 ## Installation
 
@@ -101,7 +102,7 @@ Clone this repository, then:
   npm start
   ```
 
-  Then open `http://localhost:8080/test/browser.html`.
+  Then open `http://localhost:8080/test/browser.html` if it doesn't open automatically.
 
 * Alternatively, build the JavaScript and declaration files:
 

@@ -1,6 +1,6 @@
 {
   "name": "tweakpane-plugin-papersize",
-  "version": "4.0.0",
+  "version": "4.0.2",
   "description": "Paper size input binding for Tweakpane",
   "main": "dist/tweakpane-plugin-papersize.js",
   "types": "dist/types/index.d.ts",
