@@ -1,6 +1,9 @@
 # tweakpane-plugin-papersize
 
-A *papersize* input plugin for [Tweakpane](https://tweakpane.github.io/). It binds an object `{x: width, y: height}` in millimeters and provides two number fields plus an expandable, to-scale paper pad.
+A *papersize* input plugin for [Tweakpane](https://tweakpane.github.io/docs/). It binds an object `{x: width, y: height}` in millimeters and provides two number fields plus an expandable, to-scale paper pad.
+
+![](screenshot.png)
+<sup>TODO screenshot + caption</sup>
 
 ## Installation
 
@@ -50,7 +53,7 @@ pane.addBinding(params, 'size', {
 
 The pad snaps to common paper sizes. The optional `snapPx` parameter controls the snapping distance in screen pixels (default: `6`); set it to `0` to disable snapping. Hold **Shift** while dragging to preserve the aspect ratio, and hold **Alt** to disable snapping. The bound value is committed when dragging ends.
 
-Custom presets can be supplied as `[name, width, height]` tuples:
+Custom size presets can be supplied as `[name, width, height]` tuples:
 
 ```js
 pane.addBinding(params, 'size', {
@@ -66,43 +69,47 @@ pane.addBinding(params, 'size', {
 
 ### Quick start
 
-Install dependencies:
+Clone this repository, then:
 
-```sh
-npm install
-```
+* Install dependencies:
 
-Build the JavaScript and declaration files:
+  ```sh
+  npm install
+  ```
 
-```sh
-npm run build
-```
+* Build and watch changes, and serve the browser lab:
 
-Build and watch changes, and serve the browser lab:
+  ```sh
+  npm start
+  ```
 
-```sh
-npm start
-```
+  Then open `http://localhost:8080/test/browser.html`.
 
-Then open `http://localhost:8080/test/browser.html`.
+* Alternatively, build the JavaScript and declaration files:
 
-Run the lint checks:
+  ```sh
+  npm run build
+  ```
 
-```sh
-npm test
-```
+* Run the lint checks:
 
-Format TypeScript and Sass:
+  ```sh
+  npm test
+  ```
 
-```sh
-npm run format
-```
+* Format TypeScript and Sass:
 
-Cut release assets:
+  ```sh
+  npm run format
+  ```
 
-```sh
-npm run assets
-```
+* Cutting a release:
+
+  ```sh
+  npm run assets
+  ```
+
+  Then `git push` the current state of the code, upload the resulting ZIP file to GitHub (create a release with tag etc., name like "v4.0.0"), and don't forget to run `npm publish`.
 
 ### File structure
 
