@@ -1,0 +1,110 @@
+// Import core styles
+@use '../../node_modules/@tweakpane/core/lib/sass/tp';
+@use '../../node_modules/@tweakpane/core/lib/sass/view/text';
+@use '../../node_modules/@tweakpane/core/lib/sass/view/point-nd-text';
+
+// Additional style for the plugin
+.#{tp.$prefix}-psv {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+
+	&.#{tp.$prefix}-v-disabled {
+		opacity: 0.5;
+		pointer-events: none;
+	}
+}
+
+.#{tp.$prefix}-psv_h {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.#{tp.$prefix}-psv_b {
+	flex: none;
+	width: var(--cnt-usz, 20px);
+	height: var(--cnt-usz, 20px);
+	padding: 0;
+	border: 0;
+	border-radius: var(--bld-br, 2px);
+	background: var(--btn-bg, #adafb8);
+	color: var(--btn-fg, #28292e);
+	cursor: pointer;
+	position: relative;
+	outline: none;
+
+	&:hover {
+		background: var(--btn-bg-h, #bbbcc4);
+	}
+	&:focus {
+		background: var(--btn-bg-f, #c8cad0);
+	}
+	&:active {
+		background: var(--btn-bg-a, #d6d7db);
+	}
+	svg {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		width: 12px;
+		height: 12px;
+	}
+}
+
+.#{tp.$prefix}-psv_t {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.#{tp.$prefix}-psv_p {
+	display: none;
+	position: relative;
+	border-radius: var(--bld-br, 2px);
+	background: var(--in-bg, #ebedf3);
+	touch-action: none;
+	cursor: nwse-resize;
+
+	.#{tp.$prefix}-psv.tp-psv-expanded & {
+		display: block;
+	}
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.grid {
+		stroke: var(--in-fg, #4b4e57);
+		stroke-opacity: 0.1;
+	}
+	.preset {
+		fill: none;
+		stroke: var(--in-fg, #4b4e57);
+		stroke-opacity: 0.3;
+		stroke-dasharray: 3 3;
+
+		&.snapped {
+			stroke-opacity: 1;
+			stroke-dasharray: none;
+			stroke-width: 2;
+		}
+	}
+	.preset-l {
+		fill: var(--in-fg, #4b4e57);
+		fill-opacity: 0.45;
+		font-size: 18px;
+	}
+	.paper {
+		fill: var(--in-fg, #4b4e57);
+		fill-opacity: 0.12;
+		stroke: var(--in-fg, #4b4e57);
+		stroke-width: 1.5;
+	}
+	.handle {
+		fill: var(--in-fg, #4b4e57);
+	}
+	.dims {
+		fill: var(--in-fg, #4b4e57);
+		font-size: 22px;
+	}
+}

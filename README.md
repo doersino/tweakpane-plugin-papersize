@@ -1,0 +1,120 @@
+# tweakpane-plugin-papersize
+
+A *papersize* input plugin for [Tweakpane](https://tweakpane.github.io/). It binds an object `{x: width, y: height}` in millimeters and provides two number fields plus an expandable, to-scale paper pad.
+
+## Installation
+
+### Browser
+
+Build the plugin and import the generated ES module:
+
+```html
+<script type="module">
+  import {Pane} from 'tweakpane.js';
+  import * as PaperSizePlugin from './dist/tweakpane-plugin-papersize.js';
+
+  const pane = new Pane();
+  pane.registerPlugin(PaperSizePlugin);
+</script>
+```
+
+### Package
+
+```sh
+npm install tweakpane-plugin-papersize
+```
+
+```js
+import {Pane} from 'tweakpane';
+import * as PaperSizePlugin from 'tweakpane-plugin-papersize';
+
+const pane = new Pane();
+pane.registerPlugin(PaperSizePlugin);
+```
+
+## Usage
+
+```js
+const params = {size: {x: 297, y: 210}};
+
+pane.addBinding(params, 'size', {
+  view: 'papersize',
+  label: 'size (mm)',
+  min: 40,
+  max: 420,
+  step: 1,
+  snapPx: 6,
+  expanded: false,
+});
+```
+
+The pad snaps to common paper sizes. The optional `snapPx` parameter controls the snapping distance in screen pixels (default: `6`); set it to `0` to disable snapping. Hold **Shift** while dragging to preserve the aspect ratio, and hold **Alt** to disable snapping. The bound value is committed when dragging ends.
+
+Custom presets can be supplied as `[name, width, height]` tuples:
+
+```js
+pane.addBinding(params, 'size', {
+  view: 'papersize',
+  presets: [
+    ['A4', 297, 210],
+    ['Letter', 279.4, 215.9],
+  ],
+});
+```
+
+## Development
+
+### Quick start
+
+Install dependencies:
+
+```sh
+npm install
+```
+
+Build the JavaScript and declaration files:
+
+```sh
+npm run build
+```
+
+Build and watch changes, and serve the browser lab:
+
+```sh
+npm start
+```
+
+Then open `http://localhost:8080/test/browser.html`.
+
+Run the lint checks:
+
+```sh
+npm test
+```
+
+Format TypeScript and Sass:
+
+```sh
+npm run format
+```
+
+Cut release assets:
+
+```sh
+npm run assets
+```
+
+### File structure
+
+```text
+|- src
+|  |- sass ............ Plugin CSS
+|  |- index.ts ........ Entrypoint
+|  |- plugin.ts ....... Plugin
+|  |- controller.ts ... Controller for the custom view
+|  `- view.ts ......... Custom view
+|- dist ............... Compiled files and declarations
+|- scripts ............ Release asset helpers
+`- test
+   `- browser.html .... Plugin lab
+```

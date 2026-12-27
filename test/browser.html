@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+	<style>
+		body {
+			margin: 20px;
+			min-height: 100vh;
+			background: lightgrey;
+		}
+		.tp-dfwv {
+			position: relative !important;
+			margin: auto;
+		}
+		#pane-container {
+			width: fit-content;
+			max-width: 100%;
+			margin: 0 auto;
+		}
+		#paper-preview {
+			box-sizing: border-box;
+			margin: 20px auto 0;
+			width: max-content;
+			max-width: 100%;
+			overflow: auto;
+			padding: 6px;
+			color: white;
+			text-align: center;
+			font: 14px sans-serif;
+		}
+		#paper-arrows {
+			position: absolute;
+			inset: 0;
+			z-index: 0;
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
+			pointer-events: none;
+		}
+		#paper-box {
+			box-sizing: border-box;
+			position: relative;
+			margin: 0 auto;
+			border: 1px solid #d8d4c8;
+			border-radius: 1px;
+			background: #fffdf5;
+			box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+		}
+		#paper-size-label {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			z-index: 1;
+			margin: 0;
+			color: black;
+			font-size: 24px;
+			font-weight: 400;
+			white-space: nowrap;
+			pointer-events: none;
+			text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+			transform-origin: center;
+		}
+	</style>
+</head>
+<body>
+	<div id="pane-container"></div>
+	<div id="paper-preview">
+		<div id="paper-box">
+			<svg id="paper-arrows" aria-hidden="true">
+				<g stroke="black" stroke-width="2" stroke-linecap="round">
+					<line id="paper-arrow-tl"></line>
+					<line id="paper-arrow-br"></line>
+				</g>
+				<g stroke="black" stroke-width="2" stroke-linecap="round">
+					<line id="paper-arrow-tl-x"></line>
+					<line id="paper-arrow-tl-y"></line>
+					<line id="paper-arrow-br-x"></line>
+					<line id="paper-arrow-br-y"></line>
+				</g>
+			</svg>
+			<div id="paper-size-label"></div>
+		</div>
+	</div>
+	<script type="module">
+		import {Pane} from '../node_modules/tweakpane/dist/tweakpane.js';
+		import * as PaperSizePlugin from '../dist/tweakpane-plugin-papersize.js';
+
+		const PARAMS = {
+			size: {x: 297, y: 210},
+		};
+		const PIXELS_PER_MM = 96 / 25.4; // Standard CSS screen density: 96 PPI
+		const LABEL_GAP = 12;
+		const CORNER_OFFSET = 16;
+		const ARROW_HEAD_LENGTH = 16;
+
+		const pane = new Pane({
+			title: 'Paper size',
+			container: document.getElementById('pane-container'),
+		});
+		pane.registerPlugin(PaperSizePlugin);
+		const sizeBinding = pane.addBinding(PARAMS, 'size', {
+			view: 'papersize',
+			label: 'size (mm)',
+			min: 40,
+			max: 420,
+			step: 1,
+			expanded: true,
+		});
+
+		const arrows = document.getElementById('paper-arrows');
+		const arrowLines = {
+			tl: document.getElementById('paper-arrow-tl'),
+			br: document.getElementById('paper-arrow-br'),
+		};
+		const arrowHeads = {
+			tl: {
+				x: document.getElementById('paper-arrow-tl-x'),
+				y: document.getElementById('paper-arrow-tl-y'),
+			},
+			br: {
+				x: document.getElementById('paper-arrow-br-x'),
+				y: document.getElementById('paper-arrow-br-y'),
+			},
+		};
+		const box = document.getElementById('paper-box');
+		const sizeLabel = document.getElementById('paper-size-label');
+
+		const updateArrow = (line, startX, startY, endX, endY) => {
+			line.setAttribute('x1', startX);
+			line.setAttribute('y1', startY);
+			line.setAttribute('x2', endX);
+			line.setAttribute('y2', endY);
+		};
+
+		const updateArrowHead = (head, tipX, tipY, directionX, directionY) => {
+			head.x.setAttribute('x1', tipX);
+			head.x.setAttribute('y1', tipY);
+			head.x.setAttribute('x2', tipX + directionX * ARROW_HEAD_LENGTH);
+			head.x.setAttribute('y2', tipY);
+			head.y.setAttribute('x1', tipX);
+			head.y.setAttribute('y1', tipY);
+			head.y.setAttribute('x2', tipX);
+			head.y.setAttribute('y2', tipY + directionY * ARROW_HEAD_LENGTH);
+		};
+
+		const updatePreview = (size) => {
+			const width = size.x * PIXELS_PER_MM;
+			const height = size.y * PIXELS_PER_MM;
+			box.style.width = `${width}px`;
+			box.style.height = `${height}px`;
+			arrows.setAttribute('width', width);
+			arrows.setAttribute('height', height);
+			arrows.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+			const diagonalAngle = Math.atan2(height, width);
+			const labelAngle = diagonalAngle * 180 / Math.PI;
+			const labelSize = Math.max(14, Math.min(28, Math.min(width, height) / 12));
+			sizeLabel.textContent = `${size.x} × ${size.y} mm`;
+			sizeLabel.style.fontSize = `${labelSize}px`;
+			sizeLabel.style.transform = `translate(-50%, -50%) rotate(${labelAngle}deg)`;
+
+			const labelWidth = sizeLabel.offsetWidth || Math.min(width * 0.5, 180);
+			const maxStartOffset = Math.max(0, Math.min(width, height) / 2 - LABEL_GAP);
+			const startOffset = Math.min(labelWidth / 2 + LABEL_GAP, maxStartOffset);
+			const unitX = Math.cos(diagonalAngle);
+			const unitY = Math.sin(diagonalAngle);
+			const centerX = width / 2;
+			const centerY = height / 2;
+			updateArrow(
+				arrowLines.tl,
+				centerX - unitX * startOffset,
+				centerY - unitY * startOffset,
+				CORNER_OFFSET,
+				CORNER_OFFSET,
+			);
+			updateArrowHead(arrowHeads.tl, CORNER_OFFSET, CORNER_OFFSET, 1, 1);
+			updateArrow(
+				arrowLines.br,
+				centerX + unitX * startOffset,
+				centerY + unitY * startOffset,
+				width - CORNER_OFFSET,
+				height - CORNER_OFFSET,
+			);
+			updateArrowHead(
+				arrowHeads.br,
+				width - CORNER_OFFSET,
+				height - CORNER_OFFSET,
+				-1,
+				-1,
+			);
+		};
+		sizeBinding.on('change', (event) => updatePreview(event.value));
+		updatePreview(PARAMS.size);
+
+		window.pane = pane;
+	</script>
+</body>
+</html>
