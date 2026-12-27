@@ -9,23 +9,41 @@ A *papersize* input plugin for [Tweakpane](https://tweakpane.github.io/docs/). I
 
 ### Browser
 
-Build the plugin and import the generated ES module:
+Download the most recent release from [here](https://github.com/doersino/tweakpane-plugin-papersize/releases).
 
 ```html
 <script type="module">
   import {Pane} from 'tweakpane.js';
-  import * as PaperSizePlugin from './dist/tweakpane-plugin-papersize.js';
+  import * as PaperSizePlugin from 'tweakpane-plugin-papersize.js';
 
   const pane = new Pane();
   pane.registerPlugin(PaperSizePlugin);
 </script>
 ```
 
+You can also dynamically load the latest...
+
+```js
+import * as PaperSizePlugin from 'https://unpkg.com/tweakpane-plugin-papersize';
+```
+
+...or a fixed...
+
+```js
+import * as PaperSizePlugin from 'https://unpkg.com/tweakpane-plugin-papersize@4.0.0/dist/tweakpane-plugin-infodump.js';
+```
+
+...version via [UNPKG](https://unpkg.com) if you're just quickly testing something (personally, I don't trust services like that for permanent, let alone production, use).
+
 ### Package
 
-```sh
+You can install with `npm`:
+
+```
 npm install tweakpane-plugin-papersize
 ```
+
+And import it like so.
 
 ```js
 import {Pane} from 'tweakpane';
